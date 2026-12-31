@@ -2,12 +2,13 @@
 <html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer"><title>Página particular</title>
 <style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#1d1719;color:#f4ecea;font:17px/1.5 system-ui,sans-serif;text-align:center}p{margin:24px;max-width:34ch}</style></head>
 <body><p id="m">Abrindo…</p><script>
+let aberta=false;addEventListener('hashchange',()=>{if(!aberta)location.reload()});
 (async()=>{const m=t=>document.getElementById('m').textContent=t,G='chave-'+location.pathname;let g='';try{g=localStorage.getItem(G)||''}catch(e){}
 const t=location.hash.slice(1)||g;if(!t)return m('Esta página é particular. Abra pelo link completo.');
-let h;try{const r=await fetch('pagina.bin?v=4d7e904cde');if(!r.ok)throw 0;const b=new Uint8Array(await r.arrayBuffer());
+let h;try{const r=await fetch('pagina.bin?v=ea7e595688');if(!r.ok)throw 0;const b=new Uint8Array(await r.arrayBuffer());
 try{const k=await crypto.subtle.importKey('raw',Uint8Array.from(atob(t.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0)),'AES-GCM',false,['decrypt']);
 const z=await crypto.subtle.decrypt({name:'AES-GCM',iv:b.slice(0,12)},k,b.slice(12));h=await new Response(new Blob([z]).stream().pipeThrough(new DecompressionStream('gzip'))).text()}catch(e){return m('O link está incompleto. Copie o link inteiro, até o fim.')}}catch(e){return m('Não consegui carregar. Confira a internet e abra de novo.')}
 try{localStorage.setItem(G,t)}catch(e){}
 for(const u of ["https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js","https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"])if(!await new Promise(f=>{const s=document.createElement('script');s.src=u;s.onload=()=>f(1);s.onerror=()=>f(0);document.head.append(s)}))return m('Não consegui carregar. Confira a internet e abra de novo.');
-document.open();document.write(h);document.close()})();
+aberta=true;document.open();document.write(h);document.close()})();
 </script></body></html>
