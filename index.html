@@ -5,7 +5,7 @@
 let aberta=false;addEventListener('hashchange',()=>{if(!aberta)location.reload()});
 (async()=>{const m=t=>document.getElementById('m').textContent=t,G='chave-'+location.pathname;let g='';try{g=localStorage.getItem(G)||''}catch(e){}
 const t=location.hash.slice(1)||g;if(!t)return m('Esta página é particular. Abra pelo link completo.');
-let h;try{const r=await fetch('pagina.bin?v=ea7e595688');if(!r.ok)throw 0;const b=new Uint8Array(await r.arrayBuffer());
+let h;try{const r=await fetch('pagina.bin?v=afd353b790');if(!r.ok)throw 0;const b=new Uint8Array(await r.arrayBuffer());
 try{const k=await crypto.subtle.importKey('raw',Uint8Array.from(atob(t.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0)),'AES-GCM',false,['decrypt']);
 const z=await crypto.subtle.decrypt({name:'AES-GCM',iv:b.slice(0,12)},k,b.slice(12));h=await new Response(new Blob([z]).stream().pipeThrough(new DecompressionStream('gzip'))).text()}catch(e){return m('O link está incompleto. Copie o link inteiro, até o fim.')}}catch(e){return m('Não consegui carregar. Confira a internet e abra de novo.')}
 try{localStorage.setItem(G,t)}catch(e){}
